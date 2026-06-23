@@ -54,22 +54,24 @@ make run
 ```
 e acesse: http://127.0.0.1:8000/docs
 
-# Desafio Final
-    - adicionar query parameters nos endpoints
-        - atleta
-            - nome
-            - cpf
-    - customizar response de retorno de endpoints
-        - get all
-            - atleta
-                - nome
-                - centro_treinamento
-                - categoria
-    - Manipular exceção de integridade dos dados em cada módulo/tabela
-        - sqlalchemy.exc.IntegrityError e devolver a seguinte mensagem: “Já existe um atleta cadastrado com o cpf: x”
-        - status_code: 303
-    - Adicionar paginação utilizando a lib: fastapi-pagination
-        - limit e offset
+# Desafio Final ✅
+
+Implementações realizadas neste repositório:
+
+- **Query parameters** no endpoint `GET /atletas/`:
+  - `nome` — filtro parcial (case insensitive)
+  - `cpf` — filtro exato
+- **Response customizado** no `GET /atletas/` via schema `AtletaOutAll`:
+  - `nome`
+  - `centro_treinamento`
+  - `categoria`
+- **Tratamento de `IntegrityError`** em todos os módulos (atletas, categorias, centros de treinamento):
+  - Status code: `303`
+  - Mensagem para atletas: `"Já existe um atleta cadastrado com o cpf: {cpf}"`
+- **Paginação** com [fastapi-pagination](https://uriyyo-fastapi-pagination.netlify.app/) nos endpoints `GET` de listagem:
+  - Parâmetros: `limit` e `offset`
+  - Response model: `LimitOffsetPage`
+
 # Referências
 
 FastAPI: https://fastapi.tiangolo.com/
